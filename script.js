@@ -44,9 +44,28 @@ document.getElementById("comp_score").innerHTML = comp_score;
 function usInc() {
     user_score = user_score + 1;
     document.getElementById("user_score").innerHTML = user_score;
+    saveScores();
 }
 function csInc() {
     comp_score = comp_score + 1;
     document.getElementById("comp_score").innerHTML = comp_score;
+    saveScores();
     
 }
+function saveScores() {
+    localStorage.setItem("user_score", user_score);
+    localStorage.setItem("comp_score", comp_score);
+}
+
+function loadScores() {
+    if (localStorage.getItem("user_score")) {
+        user_score = parseInt(localStorage.getItem("user_score"));
+        document.getElementById("user_score").innerHTML = user_score;
+    }
+    if (localStorage.getItem("comp_score")) {
+        comp_score = parseInt(localStorage.getItem("comp_score"));
+        document.getElementById("comp_score").innerHTML = comp_score;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadScores);
